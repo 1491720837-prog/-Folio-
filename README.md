@@ -22,15 +22,11 @@ Folio 希望把原本散落在 PDF、翻译工具、AI 对话与笔记软件里�
 
 ## 01 / 你是否也有这样的阅读经历？
 
-<img src="https://images.openai.com/static-rsc-4/EEcyBYiFmuF8MKh6wwc9AiFQzda8l_Dc5TRVi9Zy418UkFSt4v6iPmodilrCAPmztH4NfU25HCG2x_oT2fQxmLF2VHqetbd9Z-wotE3JS3XM28LWFn2dXk6ujpKRoKHVSaENrqG4yHxGghUd221pF1jzNzGmrHfv1KKAkn5tH0g?purpose=inline" alt="阅读场景参考图" width="112">
-
 **读一篇英文论文，却开了四五个窗口。**
 
 一边看原文，一边查翻译，遇到不懂的地方再复制给 AI，最后还要打开笔记软件整理。不断切换窗口，刚刚形成的思路也被打断。
 
 Folio：将原文、中文对照、思考画布与 AI 对话放在同一个工作台。
-
-<img src="https://images.openai.com/static-rsc-4/Mq7MKXg4kUgWpvzY0urFfLhH9NjeK5GPwFsx58KV2whMwFtKNDa9knvxvtlFtoSZIOmi_2jeoDr-BwSwR58yhBl_WUmTBhpnfBnFB9mf-whOkXpbX_ieVd0QH218Up1DmhutLWbIRry412QqTJkOtRBj9rr1zX-slUkmJPm3Pxg?purpose=inline" alt="阅读场景参考图" width="112">
 
 **和 AI 聊了很多，却找不回自己的思考过程。**
 
@@ -38,15 +34,11 @@ Folio：将原文、中文对照、思考画布与 AI 对话放在同一个工�
 
 Folio：让每一个问题成为独立节点，让思考能够沿不同方向自由展开。
 
-<img src="https://images.openai.com/static-rsc-4/nWuKlv9SEmAGuh4rQO2Y3iKVRJimf07n-XR8jx6ac7e2_v6g8yKGXMCTRSpkQ0E5IPK_uZuZ2BfXnw-QPRmL2dVh8ppPzXpywBjCSo_p0mc1k0gsniyqKa0lVyXqd0MztVOU6jvgggqGX2dEpDT8y1VGOUVvlrcXhovzgMPt69w?purpose=inline" alt="阅读场景参考图" width="112">
-
 **划了很多重点，却没有真正形成自己的理解。**
 
 高亮留在 PDF 里，解释留在 AI 对话里，笔记散落在各种软件里。几天后重新打开，发现自己又需要从头理解一遍。
 
 Folio：将摘录、AI 解释、个人思考与知识关联组织成一张能够持续积累的画布。
-
-<img src="https://images.openai.com/static-rsc-4/TyK69qZkWNbk_KL4SxDYWUrlHDtlLxp3tRtDcAaPnR1jXY97ft6wLoxodqvwTeVaV-uFpHcmk276Iee1RlnSXHWp7tejonBvhkXbx4wDl9t00lpu-tUtcZtXcCe3Nfu-qjw6KMS18wWIczzv_Hrl8Q8wDJqiPYC4JA22UNXQR-0?purpose=inline" alt="阅读场景参考图" width="112">
 
 **听完一小时的播客，却只记得几个零散观点。**
 
@@ -56,21 +48,10 @@ Folio：将播客转化为可阅读、可摘录、可提问的逐字稿与知识
 
 Folio 希望改变的，不只是阅读的效率，更是我们与知识交互的方式。
 
-Before
-
-**碎片化的阅读过程**
-
-<img src="docs/folio-readme/diagram-2.svg" alt="Folio 示意图 2" width="420">
-
-在不同工具之间不断迁移内容与思路。
-
-After
-
-**一体化的思考空间**
-
-<img src="docs/folio-readme/diagram-3.svg" alt="Folio 示意图 3" width="420">
-
-在同一个工作台中完成从阅读到理解的全过程。
+| Before · 碎片化的阅读过程 | After · 一体化的思考空间 |
+| :---: | :---: |
+| <img src="docs/folio-readme/diagram-2.svg" alt="Before · 碎片化的阅读过程" width="230"> | <img src="docs/folio-readme/diagram-3.svg" alt="After · 一体化的思考空间" width="230"> |
+| 在不同工具之间不断迁移内容与思路。 | 在同一个工作台中完成从阅读到理解的全过程。 |
 
 ---
 
@@ -82,25 +63,21 @@ After
 
 论文、播客、公众号文章、小红书内容，虽然来自不同的信息渠道，但理解、提问、思考与整理的过程可以在同一个空间完成。
 
-<img src="https://images.openai.com/static-rsc-4/iQGYcAJjsNAaGnMFlzk2RT6-lI6xRxgLfBJ4wS1APqGFXLI4LBEoJw8SOEhiaBnufyuNi_-6Iv2EYpITmuvcnqS6lJou2ls4zVtK4nEBuShbPhT5_mqyfwOKp3PpQTwvfhb61ewsX82rqDsIs1cFEtNXELTghQxu1WQpjQpJ4fw?purpose=inline" alt="阅读场景参考图" width="120">
-
 **文献深度阅读**
 
-英文原文与中文译本双窗对照、同步滚动。支持划词摘录、图表截图、AI 问答、多文献关联阅读。
+内置英文 PDF 全文翻译。正文与图表内的文字都可以翻译，中文译本保留对应页码，和英文原文双窗对照、同步滚动。阅读时可以直接划词批注、摘录图表，或围绕选区向 AI 提问。
 
-<img src="https://images.openai.com/static-rsc-4/NOit2iY8JvD1t4UR-QcPdvgzgb7u9duxKhjqgvINEUOEoqzVuiW9WXyoGdCrampCj8TuCIpRIiTQo0v5TTlfVgAckIOYTTvf0K0KVa4D91nzPW9px9s-bWBwswefhtTKTMFzC9fY6P4_vb14D4_jHrqxkAnU6PrXvSi7uaebpuI?purpose=inline" alt="阅读场景参考图" width="120">
+![Folio 双语阅读实拍，标注英文原文、中文译本、回到原文入口和画布节点](docs/folio-readme/bilingual-annotated.webp)
 
-**把播客变成可阅读的知识**
+**把长播客和视频内容变成可批注的逐字稿**
 
-导入公开播客链接，借助飞书妙记生成带时间戳的完整逐字稿，还可以将播客内容整理为层级知识节点。
+通过内置导入工具，支持的公开播客可借助飞书妙记转为带时间戳的完整逐字稿。视频内容也可通过已有的飞书妙记逐字稿进入工作台。你可以对照原话划选批注、摘录或提问，再把重点整理成有层级的知识节点。
 
-<img src="https://images.openai.com/static-rsc-4/i2mZ5ClIRYsT_YjwXy20kgvyrkBXqQtsbXl4QFBXLTPsmv4y_Rp3nUIuZSTzUTomjHWHXCkwAqCeKcPkFQaFe_ReZPibP4UIu4oZKsu5GOfKOe62eNFhPZAReuRWropowyFMK0AH6xXG6QsX9B0S49yETqMG3tzMK2f5k-670LY?purpose=inline" alt="阅读场景参考图" width="120">
+> 逐字稿批注示例 · 在 12:40 的发言上标出核心观点，摘录到画布，并记下想继续追问的问题。
 
 **网页文章采集**
 
 通过浏览器扩展，将公众号、小红书及普通网页中可访问的正文与图片采集到工作台，进入统一的深度阅读流程。
-
-以上为各类阅读场景的视觉参考，并非 Folio 实际界面截图。
 
 ![Folio 网页文章阅读、项目目录和思考画布](docs/folio-readme/article-workspace.webp)
 
@@ -120,21 +97,10 @@ AI 的回答不再只是出现在一条线性对话中，而是可以成为画�
 
 ### 从线性对话到非线性思考
 
-FOLIO / INTERACTION PARADIGM
-
-让 AI 对话更接近人的思考方式
-
-传统 AI 对话
-
-<img src="docs/folio-readme/diagram-4.svg" alt="Folio 示意图 4" width="420">
-
-思考只能沿时间顺序展开，不同问题被压进同一条聊天记录。
-
-Folio 画布式探索
-
-<img src="docs/folio-readme/diagram-5.svg" alt="Folio 示意图 5" width="420">
-
-每个疑问都能独立展开、继续追问，并与其他知识建立连接。
+| 传统 AI 对话 | Folio 画布式探索 |
+| :---: | :---: |
+| <img src="docs/folio-readme/diagram-4.svg" alt="传统 AI 对话" width="230"> | <img src="docs/folio-readme/diagram-5.svg" alt="Folio 画布式探索" width="230"> |
+| 不同问题沿时间顺序进入同一条聊天记录。 | 每个疑问都能独立展开、继续追问，并与其他知识建立连接。 |
 
 ### 两种互补的 AI 协同方式
 
@@ -147,7 +113,11 @@ Folio 不仅提供节点问答，还提供独立的项目级 AI 对话。
 | 输出方式 | 直接形成知识节点 | 对话回答，可将内容拖入画布 |
 | 核心价值 | 局部深入探索 | 全局综合思考 |
 
-既可以深入一棵树，也可以回头观察整片森林。
+**从一个节点继续追问。** 当你想弄懂一个概念时，可以从当前节点发起追问。AI 会沿着这个节点的祖先分支和相关原文理解来龙去脉，回答可以继续长成新的子节点。
+
+**带着选中节点或整张画布进入项目对话。** 选中几个节点后点击「作为 AI 上下文」，就能围绕这些摘录和思考继续讨论。选择「整个画布」时，AI 可以结合画布已有的节点层级、关联与项目原始资料，跨分支梳理共识、差异和待解决的问题。对话中有价值的内容还可以放回画布，成为下一轮思考的起点。
+
+![Folio 实录，将画布节点作为 AI 对话上下文并继续提问](docs/folio-readme/canvas-ai-context.gif)
 
 ---
 
