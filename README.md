@@ -14,7 +14,7 @@ Read deeply. Think visually. Make knowledge your own.
 
 Folio 希望把原本散落在 PDF、翻译工具、AI 对话与笔记软件里的学习过程连接起来，让你不用离开正在阅读的内容，就能从一个疑问出发，逐渐构建自己的知识体系。
 
-<img src="docs/folio-readme/diagram-1.svg" alt="Folio 示意图 1" width="420">
+![Folio 实拍界面，左侧为论文原文与中文对照，右侧为思考画布](docs/folio-readme/bilingual-workspace.webp)
 
 原文阅读
 
@@ -28,7 +28,7 @@ Understanding
 
 Thinking
 
-Folio 核心工作台示意，并非实际产品截图。
+*Folio 实拍：论文原文、中文对照与思考画布。*
 
 ---
 
@@ -114,6 +114,8 @@ After
 
 以上为各类阅读场景的视觉参考，并非 Folio 实际界面截图。
 
+![Folio 网页文章阅读、项目目录和思考画布](docs/folio-readme/article-workspace.webp)
+
 ## Feature 02. 在画布上，与 AI 一起思考
 
 **让每一个疑问，都有自己的探索路径。**
@@ -124,7 +126,9 @@ After
 
 AI 的回答不再只是出现在一条线性对话中，而是可以成为画布上的知识节点。
 
-核心交互示意 · 从原文到思考节点
+核心交互演示 · 从原文到思考节点
+
+![选中文字后快捷高亮并生成节点，再在画布上调整和连接节点](docs/folio-readme/highlight-and-connect.gif)
 
 正在阅读 · Agent Memory
 
@@ -197,7 +201,7 @@ Folio 不仅提供节点问答，还提供独立的项目级 AI 对话。
 
 一张逐渐生长的个人知识画布
 
-<img src="docs/folio-readme/diagram-6.svg" alt="Folio 示意图 6" width="420">
+![Folio 实拍界面，展示节点大纲、层级和关联线](docs/folio-readme/canvas-outline.webp)
 
 原文知识
 
@@ -205,7 +209,7 @@ AI 辅助理解
 
 个人思考与应用
 
-概念示意：用户可以自由组织节点关系，逐渐形成自己的理解结构。
+*Folio 实拍：通过节点大纲定位内容，在画布上组织节点层级与关联。*
 
 阅读结束后，可以将知识画布同步到飞书知识库。节点标题、正文、层级、引用和图片被整理成结构化文档，而不是一张无法继续编辑的静态思维导图。
 
@@ -217,7 +221,7 @@ AI 辅助理解
 
 **沉淀时 · 飞书**
 
-<img src="docs/folio-readme/diagram-8.svg" alt="Folio 示意图 8" width="420">
+![飞书知识库中已同步的 Folio 文档，展示正文、配图和章节结构](docs/folio-readme/feishu-knowledge.gif)
 
 结构化、可回顾的个人知识文档
 
