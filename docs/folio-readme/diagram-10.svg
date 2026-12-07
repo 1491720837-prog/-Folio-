@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 354" width="100%">
+      <text x="5" y="13" font-size="10" font-weight="600" fill="#527260">CONTEXT INPUT</text>
+      
+        <rect x="5" y="23" width="160" height="45" rx="5" fill="#e2e9df" stroke="#a0b4a2"/>
+        <text x="16" y="40" font-size="11" font-weight="600" fill="#314f3c">阅读情境</text>
+        <text x="16" y="55" font-size="9.5" fill="#607b66">当前选区 · 附近页面</text>
+      
+        <rect x="175" y="23" width="160" height="45" rx="5" fill="#e2e9df" stroke="#a0b4a2"/>
+        <text x="186" y="40" font-size="11" font-weight="600" fill="#314f3c">原始知识</text>
+        <text x="186" y="55" font-size="9.5" fill="#607b66">项目资料 · 文献全文</text>
+      
+        <rect x="5" y="76" width="160" height="45" rx="5" fill="#e2e9df" stroke="#a0b4a2"/>
+        <text x="16" y="93" font-size="11" font-weight="600" fill="#314f3c">思考历史</text>
+        <text x="16" y="108" font-size="9.5" fill="#607b66">节点 · 祖先分支</text>
+      
+        <rect x="175" y="76" width="160" height="45" rx="5" fill="#e2e9df" stroke="#a0b4a2"/>
+        <text x="186" y="93" font-size="11" font-weight="600" fill="#314f3c">用户输入</text>
+        <text x="186" y="108" font-size="9.5" fill="#607b66">问题 · 笔记 · 图片</text>
+      
+      <path d="M85 121 V131 H255 V121 M170 131 V142" stroke="#789384" fill="none"/>
+      <rect x="5" y="142" width="330" height="53" rx="6" fill="#dce9df" stroke="#91ad96"/>
+      <text x="170" y="162" font-size="12" font-weight="600" fill="#294b37" text-anchor="middle">Context Assembly</text>
+      <text x="170" y="180" font-size="10" fill="#557360" text-anchor="middle">根据当前问题组织信息，按需检索原始资料</text>
+      <path d="M170 195 V209" stroke="#789384"/>
+      
+        <rect x="5" y="209" width="160" height="42" rx="5" fill="#e6e3ef" stroke="#b4abc7"/>
+        <text x="85" y="226" font-size="11" font-weight="600" fill="#544665" text-anchor="middle">局部深入</text>
+        <text x="85" y="240" font-size="9" fill="#776b86" text-anchor="middle">节点问答</text>
+      
+        <rect x="175" y="209" width="160" height="42" rx="5" fill="#e6e3ef" stroke="#b4abc7"/>
+        <text x="255" y="226" font-size="11" font-weight="600" fill="#544665" text-anchor="middle">全局综合</text>
+        <text x="255" y="240" font-size="9" fill="#776b86" text-anchor="middle">项目 AI 对话</text>
+      
+      <path d="M85 251 V264 H255 V251 M170 264 V278" stroke="#789384" fill="none"/>
+      <rect x="5" y="278" width="330" height="46" rx="6" fill="#d7e5db" stroke="#91ad96"/>
+      <text x="170" y="296" font-size="12" font-weight="600" fill="#294b37" text-anchor="middle">可编辑、可关联的知识节点</text>
+      <text x="170" y="311" font-size="10" fill="#557360" text-anchor="middle">保留来源 · 继续探索 · 沉淀个人理解</text>
+      <text x="170" y="345" font-size="10" fill="#527260" text-anchor="middle">新的问题与理解，形成后续探索的 Context</text>
+    </svg>

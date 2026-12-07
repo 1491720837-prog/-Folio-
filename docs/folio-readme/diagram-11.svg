@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 284" width="100%">
+    <rect x="5" y="5" width="330" height="55" rx="7" fill="#8b5cf6" fill-opacity=".08" stroke="#8b5cf6" stroke-opacity=".6"/>
+    <text x="170" y="23" font-size="13" font-weight="600" fill="currentColor" text-anchor="middle">DropIn · 主动式个人知识助手</text>
+    <text x="170" y="39" font-size="10" fill="currentColor" text-anchor="middle">知识采集 · 学习安排 · 主动知识复现</text>
+    <text x="170" y="52" font-size="8.5" fill="currentColor" opacity=".6" text-anchor="middle">解决什么时候学、如何找回知识的问题</text>
+    <path d="M170 60 V91 M166 86 L170 91 L174 86" fill="none" stroke="#89939f"/>
+    <rect x="5" y="91" width="330" height="76" rx="7" fill="#0d9488" fill-opacity=".09" stroke="#0d9488" stroke-opacity=".7"/>
+    <text x="170" y="109" font-size="13" font-weight="600" fill="currentColor" text-anchor="middle">Folio · 个人深度阅读工作台</text>
+    
+      <rect x="13" y="119" width="74" height="22" rx="4" fill="#0d9488" fill-opacity=".12"/>
+      <text x="50" y="133" font-size="10" fill="currentColor" text-anchor="middle">阅读</text>
+    
+      <rect x="93" y="119" width="74" height="22" rx="4" fill="#0d9488" fill-opacity=".12"/>
+      <text x="130" y="133" font-size="10" fill="currentColor" text-anchor="middle">理解</text>
+    
+      <rect x="173" y="119" width="74" height="22" rx="4" fill="#0d9488" fill-opacity=".12"/>
+      <text x="210" y="133" font-size="10" fill="currentColor" text-anchor="middle">思考</text>
+    
+      <rect x="253" y="119" width="74" height="22" rx="4" fill="#0d9488" fill-opacity=".12"/>
+      <text x="290" y="133" font-size="10" fill="currentColor" text-anchor="middle">组织</text>
+    
+    <text x="170" y="156" font-size="9" fill="currentColor" text-anchor="middle" opacity=".7">解决如何真正理解与消化知识的问题</text>
+    <path d="M170 167 V194 M166 189 L170 194 L174 189" stroke="#89939f" fill="none"/>
+    <rect x="5" y="194" width="330" height="51" rx="7" fill="#3684d4" fill-opacity=".08" stroke="#3684d4" stroke-opacity=".6"/>
+    <text x="170" y="213" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">Personal Knowledge Base</text>
+    <text x="170" y="230" font-size="10" text-anchor="middle" fill="currentColor">知识资产 · 个人理解 · 学习行为</text>
+    <path d="M335 220 H339 V32 H335" fill="none" stroke="#8b5cf6" stroke-dasharray="4 3"/>
+    <text x="170" y="267" font-size="10" text-anchor="middle" fill="currentColor" opacity=".7">Context 持续积累，驱动下一次知识活动</text>
+  </svg>

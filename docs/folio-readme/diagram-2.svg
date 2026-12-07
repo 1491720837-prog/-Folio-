@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 189" width="100%">
+        
+          <rect x="12" y="3" width="126" height="30" rx="4" fill="#89939f" fill-opacity=".09" stroke="#89939f" stroke-opacity=".55"/>
+          <text x="75" y="15" font-size="10" font-weight="500" text-anchor="middle" fill="currentColor">PDF 阅读器</text>
+          <text x="75" y="26" font-size="8" text-anchor="middle" fill="currentColor" opacity=".6">阅读原文</text>
+          <path d="M75 33 v7" stroke="#89939f" stroke-dasharray="2 2"/>
+        
+          <rect x="12" y="40" width="126" height="30" rx="4" fill="#89939f" fill-opacity=".09" stroke="#89939f" stroke-opacity=".55"/>
+          <text x="75" y="52" font-size="10" font-weight="500" text-anchor="middle" fill="currentColor">翻译工具</text>
+          <text x="75" y="63" font-size="8" text-anchor="middle" fill="currentColor" opacity=".6">理解语言</text>
+          <path d="M75 70 v7" stroke="#89939f" stroke-dasharray="2 2"/>
+        
+          <rect x="12" y="77" width="126" height="30" rx="4" fill="#89939f" fill-opacity=".09" stroke="#89939f" stroke-opacity=".55"/>
+          <text x="75" y="89" font-size="10" font-weight="500" text-anchor="middle" fill="currentColor">AI 对话</text>
+          <text x="75" y="100" font-size="8" text-anchor="middle" fill="currentColor" opacity=".6">解释与提问</text>
+          <path d="M75 107 v7" stroke="#89939f" stroke-dasharray="2 2"/>
+        
+          <rect x="12" y="114" width="126" height="30" rx="4" fill="#89939f" fill-opacity=".09" stroke="#89939f" stroke-opacity=".55"/>
+          <text x="75" y="126" font-size="10" font-weight="500" text-anchor="middle" fill="currentColor">思维导图</text>
+          <text x="75" y="137" font-size="8" text-anchor="middle" fill="currentColor" opacity=".6">整理逻辑</text>
+          <path d="M75 144 v7" stroke="#89939f" stroke-dasharray="2 2"/>
+        
+          <rect x="12" y="151" width="126" height="30" rx="4" fill="#89939f" fill-opacity=".09" stroke="#89939f" stroke-opacity=".55"/>
+          <text x="75" y="163" font-size="10" font-weight="500" text-anchor="middle" fill="currentColor">笔记软件</text>
+          <text x="75" y="174" font-size="8" text-anchor="middle" fill="currentColor" opacity=".6">保存知识</text>
+          
+        
+      </svg>

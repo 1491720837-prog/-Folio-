@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 99" width="100%">
+        <g stroke="#89939f" fill="none">
+          <path d="M43 49 H58 V18 H70 M58 49 H70 M58 49 V80 H70"/>
+        </g>
+        <rect x="3" y="35" width="40" height="28" rx="4" fill="#3684d4" fill-opacity=".15" stroke="#3684d4"/>
+        <text x="23" y="52" font-size="9" text-anchor="middle" fill="currentColor">主题</text>
+        
+          <rect x="70" y="5" width="65" height="26" rx="4" fill="#0d9488" fill-opacity=".1" stroke="#0d9488" stroke-opacity=".6"/>
+          <text x="102.5" y="21" font-size="9" text-anchor="middle" fill="currentColor">概念</text>
+        
+          <rect x="70" y="36" width="65" height="26" rx="4" fill="#0d9488" fill-opacity=".1" stroke="#0d9488" stroke-opacity=".6"/>
+          <text x="102.5" y="52" font-size="9" text-anchor="middle" fill="currentColor">理解</text>
+        
+          <rect x="70" y="67" width="65" height="26" rx="4" fill="#0d9488" fill-opacity=".1" stroke="#0d9488" stroke-opacity=".6"/>
+          <text x="102.5" y="83" font-size="9" text-anchor="middle" fill="currentColor">应用</text>
+        
+      </svg>

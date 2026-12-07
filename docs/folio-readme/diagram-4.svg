@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 255" width="100%">
+          
+            <rect x="47" y="4" width="94" height="27" rx="5" fill="#64748b" fill-opacity=".1" stroke="#64748b" stroke-opacity=".5"/>
+            <text x="94" y="21" font-size="10" fill="currentColor" text-anchor="middle">问题 A</text>
+            <path d="M75 31 v9" stroke="#89939f"/>
+          
+            <rect x="9" y="40" width="115" height="27" rx="5" fill="#8b5cf6" fill-opacity=".1" stroke="#8b5cf6" stroke-opacity=".5"/>
+            <text x="66.5" y="57" font-size="10" fill="currentColor" text-anchor="middle">回答 A</text>
+            <path d="M75 67 v9" stroke="#89939f"/>
+          
+            <rect x="47" y="76" width="94" height="27" rx="5" fill="#64748b" fill-opacity=".1" stroke="#64748b" stroke-opacity=".5"/>
+            <text x="94" y="93" font-size="10" fill="currentColor" text-anchor="middle">追问 B</text>
+            <path d="M75 103 v9" stroke="#89939f"/>
+          
+            <rect x="9" y="112" width="115" height="27" rx="5" fill="#8b5cf6" fill-opacity=".1" stroke="#8b5cf6" stroke-opacity=".5"/>
+            <text x="66.5" y="129" font-size="10" fill="currentColor" text-anchor="middle">回答 B</text>
+            <path d="M75 139 v9" stroke="#89939f"/>
+          
+            <rect x="47" y="148" width="94" height="27" rx="5" fill="#64748b" fill-opacity=".1" stroke="#64748b" stroke-opacity=".5"/>
+            <text x="94" y="165" font-size="10" fill="currentColor" text-anchor="middle">追问 C</text>
+            <path d="M75 175 v9" stroke="#89939f"/>
+          
+            <rect x="9" y="184" width="115" height="27" rx="5" fill="#8b5cf6" fill-opacity=".1" stroke="#8b5cf6" stroke-opacity=".5"/>
+            <text x="66.5" y="201" font-size="10" fill="currentColor" text-anchor="middle">回答 C</text>
+            <path d="M75 211 v9" stroke="#89939f"/>
+          
+            <rect x="47" y="220" width="94" height="27" rx="5" fill="#64748b" fill-opacity=".1" stroke="#64748b" stroke-opacity=".5"/>
+            <text x="94" y="237" font-size="10" fill="currentColor" text-anchor="middle">……</text>
+            
+          
+        </svg>

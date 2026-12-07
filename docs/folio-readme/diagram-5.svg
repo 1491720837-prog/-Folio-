@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 255" width="100%">
+          <g stroke="#89939f" fill="none">
+            <path d="M75 30 V49 M75 76 V90 H28 V103 M75 90 H122 V103 M75 90 V149 M28 130 V198 M122 130 V198"/>
+            <path d="M28 211 H122" stroke="#d97706" stroke-dasharray="3 3"/>
+          </g>
+          
+            <rect x="36" y="3" width="78" height="27" rx="4" fill="#64748b" fill-opacity=".12" stroke="#64748b" stroke-opacity=".6"/>
+            <text x="75" y="20" font-size="9" text-anchor="middle" fill="currentColor">原始问题</text>
+          
+            <rect x="36" y="49" width="78" height="27" rx="4" fill="#8b5cf6" fill-opacity=".12" stroke="#8b5cf6" stroke-opacity=".6"/>
+            <text x="75" y="66" font-size="9" text-anchor="middle" fill="currentColor">AI 解释</text>
+          
+            <rect x="2" y="103" width="52" height="27" rx="4" fill="#3684d4" fill-opacity=".12" stroke="#3684d4" stroke-opacity=".6"/>
+            <text x="28" y="120" font-size="9" text-anchor="middle" fill="currentColor">概念理解</text>
+          
+            <rect x="96" y="103" width="52" height="27" rx="4" fill="#3684d4" fill-opacity=".12" stroke="#3684d4" stroke-opacity=".6"/>
+            <text x="122" y="120" font-size="9" text-anchor="middle" fill="currentColor">实践应用</text>
+          
+            <rect x="49" y="149" width="52" height="27" rx="4" fill="#3684d4" fill-opacity=".12" stroke="#3684d4" stroke-opacity=".6"/>
+            <text x="75" y="166" font-size="9" text-anchor="middle" fill="currentColor">理论依据</text>
+          
+            <rect x="2" y="198" width="52" height="27" rx="4" fill="#0d9488" fill-opacity=".12" stroke="#0d9488" stroke-opacity=".6"/>
+            <text x="28" y="215" font-size="9" text-anchor="middle" fill="currentColor">我的理解</text>
+          
+            <rect x="96" y="198" width="52" height="27" rx="4" fill="#0d9488" fill-opacity=".12" stroke="#0d9488" stroke-opacity=".6"/>
+            <text x="122" y="215" font-size="9" text-anchor="middle" fill="currentColor">设计方案</text>
+          
+          <text x="75" y="246" font-size="9" text-anchor="middle" fill="currentColor" opacity=".6">知识之间可以建立关联</text>
+        </svg>
