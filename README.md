@@ -16,19 +16,7 @@ Folio 希望把原本散落在 PDF、翻译工具、AI 对话与笔记软件里�
 
 ![Folio 实拍界面，左侧为论文原文与中文对照，右侧为思考画布](docs/folio-readme/bilingual-workspace.webp)
 
-原文阅读
-
-Reading
-
-双语理解
-
-Understanding
-
-画布式思考
-
-Thinking
-
-*Folio 实拍：论文原文、中文对照与思考画布。*
+原文阅读｜Reading   双语理解｜Understanding    画布式思考｜Thinking
 
 ---
 
@@ -122,43 +110,13 @@ After
 
 这是 Folio 最核心的交互创新。
 
-当你在阅读过程中遇到不理解的概念、值得深入的观点，或者产生新的想法时，只需要划选原文，便可以在当前阅读情境下向 AI 提问。
+当你在阅读过程中遇到不理解的概念、值得深入的观点，或者产生新的想法时，只需要划选原文，便可以相应生成画布节点，节点可自由编辑内容、连线形成关系、向ai追问。
 
 AI 的回答不再只是出现在一条线性对话中，而是可以成为画布上的知识节点。
 
 核心交互演示 · 从原文到思考节点
 
 ![选中文字后快捷高亮并生成节点，再在画布上调整和连接节点](docs/folio-readme/highlight-and-connect.gif)
-
-正在阅读 · Agent Memory
-
-Episodic memory stores experiences, while semantic memory captures general knowledge and facts.
-
-**Episodic memory stores experiences**
-
-直接摘录
-
-总结概括
-
-问问 AI
-
-新建画布节点
-
-**什么是 Episodic Memory？**
-
-经历记忆用于保存 Agent 或用户过去发生过的具体事件，包括情境、行为与结果。
-
-关联原文 · 可返回出处
-
-探索分支 A
-
-**它与 Semantic Memory 有什么区别？**
-
-探索分支 B
-
-**它如何应用到 Personal Agent？**
-
-你可以基于一个回答不断追问，也可以随时开启一个新的探索分支。不同分支保留各自的思考上下文，避免不同问题之间的讨论相互干扰。
 
 ### 从线性对话到非线性思考
 
@@ -203,15 +161,9 @@ Folio 不仅提供节点问答，还提供独立的项目级 AI 对话。
 
 ![Folio 实拍界面，展示节点大纲、层级和关联线](docs/folio-readme/canvas-outline.webp)
 
-原文知识
+*Folio ：通过节点大纲定位内容，在画布上组织节点层级与关联。*
 
-AI 辅助理解
-
-个人思考与应用
-
-*Folio 实拍：通过节点大纲定位内容，在画布上组织节点层级与关联。*
-
-阅读结束后，可以将知识画布同步到飞书知识库。节点标题、正文、层级、引用和图片被整理成结构化文档，而不是一张无法继续编辑的静态思维导图。
+阅读结束后，知识画布自动同步到飞书知识库。节点标题、正文、层级、引用和图片被整理成结构化文档，而不是一张无法继续编辑的静态思维导图。
 
 **探索时 · Folio**
 
@@ -223,9 +175,7 @@ AI 辅助理解
 
 ![飞书知识库中已同步的 Folio 文档，展示正文、配图和章节结构](docs/folio-readme/feishu-knowledge.gif)
 
-结构化、可回顾的个人知识文档
-
-你也可以直接在飞书文档中通过评论继续向 AI 提问，或者将阅读成果导出为 Markdown、图片及完整项目备份。
+结构化、可回顾的个人知识文档库，成为下次可复用的上下文
 
 **让思考发生在画布上，让知识积累在自己的知识库中。**
 
@@ -236,8 +186,6 @@ AI 辅助理解
 ## From Reading to Understanding
 
 从获取知识，到理解知识，再到将知识变成自己的。
-
-FOLIO / LEARNING WORKFLOW
 
 从信息输入，到个人知识
 
@@ -252,8 +200,6 @@ FOLIO / LEARNING WORKFLOW
 传统 AI 对话通常需要用户手动复制资料、解释背景、描述之前讨论过的问题。
 
 而 Folio 将 AI 放进当前阅读情境中，让用户更自然地表达疑问。
-
-FOLIO / CONTEXT-AWARE INTELLIGENCE
 
 AI 不只是回答你的问题，也理解你正在读什么。
 
@@ -321,7 +267,7 @@ AI 不是替用户读完整篇文章并直接给出结论，而是降低理解�
 
 ## 构建属于自己的个人知识飞轮
 
-我建议在 Folio README 的末尾增加两个项目之间的关系介绍。这可以帮助别人理解，你并不是在开发两个彼此无关的 AI 产品，而是在探索一个完整的个人知识系统。
+探索一个完整的个人知识系统。
 
 <img src="docs/folio-readme/diagram-11.svg" alt="Folio 示意图 11" width="420">
 
