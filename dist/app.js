@@ -3267,9 +3267,46 @@ $("#english-scroll").addEventListener("touchmove",event=>{
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "hidden") writeSaved(state).catch(() => {});
 });
+function projectMaterialReferenced(workspace,id){
+  return workspace.nodes.some(node=>node.source?.docId===id)||
+    workspace.chat?.messages?.some(message=>message.source?.docId===id);
+}
+async function removeProjectMaterial(workspace,id){
+  const next={...workspace,docs:workspace.docs.filter(doc=>doc.id!==id)};
+  if(next.activeDoc===id){next.activeDoc=next.docs[0]?.id??null;next.page=1;}
+  clearTimeout(saveTimer);
+  await writeSaved(next);
+  if(state===workspace){
+    state=next;await renderReader();boardChat?.render();projectSidebar?.refresh();
+  }
+}
 projectSidebar=mountProjectSidebar({
   current:()=>state,list:listSavedProjects,esc,icon,onResize:refreshWorkspaceSize,onError:toast,
   open:async id=>{const saved=await readSavedProject(id);if(!saved)throw new Error("未找到项目，请刷新列表或使用备份恢复");await switchProject(saved);},
+  removeMaterial:async id=>{
+    const project=state;
+    const doc=project.docs.find(item=>item.id===id);
+    if(!doc)return;
+    if(projectMaterialReferenced(project,id))throw Error('这份资料有画布或对话引用。请先处理对应引用，再从项目移除。');
+    if(!window.confirm('从当前项目移除《'+doc.name+'》？'))return;
+    await removeProjectMaterial(project,id);
+  },
+  moveMaterial:async ({project,document},destination)=>{
+    const source=state;
+    if(project!==source.projectId||project===destination)return;
+    const doc=source.docs.find(item=>item.id===document);
+    if(!doc)throw Error('原项目中找不到这份资料。');
+    const target=await readSavedProject(destination);
+    if(!target)throw Error('找不到目标项目。');
+    const referenced=projectMaterialReferenced(source,document);
+    if(referenced&&!window.confirm('原项目有引用。将资料复制到目标项目，原项目保留这份资料，可以吗？'))return;
+    if(!target.docs.some(item=>item.id===document)){
+      target.docs.push(structuredClone(doc));
+      await writeSaved(target);
+    }
+    if(!referenced)await removeProjectMaterial(source,document);
+    toast(referenced?'已复制到目标项目，原项目引用已保留。':'资料已移到目标项目。');
+  },
   openMaterial:async id=>{
     if(!state.docs.some(doc=>doc.id===id))throw Error('项目资料不存在。');
     if(state.activeDoc===id)return;

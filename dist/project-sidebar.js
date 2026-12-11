@@ -1,5 +1,5 @@
 // Project navigation uses the same saved-project APIs as import and backup.
-export function mountProjectSidebar({current,list,open,openMaterial,resumeMaterial,backup,create,importProject,esc,icon,onResize,onError}) {
+export function mountProjectSidebar({current,list,open,openMaterial,resumeMaterial,moveMaterial,removeMaterial,backup,create,importProject,esc,icon,onResize,onError}) {
   const panel=document.querySelector('#project-sidebar'),toggle=document.querySelector('#projects-button');
   const search=panel.querySelector('input'),entries=panel.querySelector('#project-directory');
   let projects=[],request=0,switching=false,isOpen=true;
@@ -34,6 +34,15 @@ export function mountProjectSidebar({current,list,open,openMaterial,resumeMateri
           resumeButton.textContent='下次接着读';
           item.append(resumeButton);
         }
+        item.draggable=true;
+        item.ondragstart=event=>{
+          event.dataTransfer.setData('application/x-folio-project-material',JSON.stringify({project:state.projectId,document:doc.id}));
+          event.dataTransfer.effectAllowed='move';
+        };
+        const remove=document.createElement('button');
+        remove.dataset.removeMaterial=doc.id;
+        remove.textContent='移除资料';
+        item.append(remove);
         materials.append(item);
       }
       row.after(materials);
@@ -60,13 +69,30 @@ export function mountProjectSidebar({current,list,open,openMaterial,resumeMateri
   panel.querySelector('#import-project').onclick=importProject;
   search.oninput=render;
   search.onkeydown=e=>{if(e.key==='Escape'&&search.value){e.stopPropagation();search.value='';render();}};
+  const materialType='application/x-folio-project-material';
+  const dropProject=event=>event.target.closest('.project-entry')?.querySelector('[data-open-project]')?.dataset.openProject;
+  entries.ondragover=event=>{
+    if(dropProject(event)&&event.dataTransfer.types.includes(materialType)){
+      event.preventDefault();event.dataTransfer.dropEffect='move';
+    }
+  };
+  entries.ondrop=async event=>{
+    const target=dropProject(event);
+    const payload=event.dataTransfer.getData(materialType);
+    if(!target||!payload||switching)return;
+    event.preventDefault();switching=true;
+    try{await moveMaterial(JSON.parse(payload),target);}
+    catch(error){onError(error.message);}
+    finally{switching=false;render();void refresh();}
+  };
   entries.onclick=async e=>{
-    const button=e.target.closest('[data-open-project],[data-backup-project],[data-material],[data-resume-material]');if(!button||switching)return;
-    if(button.dataset.material||button.dataset.resumeMaterial){
+    const button=e.target.closest('[data-open-project],[data-backup-project],[data-material],[data-resume-material],[data-remove-material]');if(!button||switching)return;
+    if(button.dataset.material||button.dataset.resumeMaterial||button.dataset.removeMaterial){
       switching=true;
       try{
         if(button.dataset.material)await openMaterial(button.dataset.material);
-        else await resumeMaterial(button.dataset.resumeMaterial);
+        else if(button.dataset.resumeMaterial)await resumeMaterial(button.dataset.resumeMaterial);
+        else await removeMaterial(button.dataset.removeMaterial);
       }catch(error){onError(error.message);}finally{switching=false;render();}
       return;
     }
