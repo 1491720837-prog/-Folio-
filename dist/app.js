@@ -179,7 +179,13 @@ function checkpoint() {
   if (undoStack.length > 30) undoStack.shift();
   redoStack = [];
 }
+function keepReadingProject() {
+  if(!state.provisionalReading)return;
+  delete state.provisionalReading;
+  save();
+}
 function changed() {
+  if(state.nodes.length)keepReadingProject();
   renderCanvas();
   save();
 }
@@ -2396,7 +2402,7 @@ bind("#export-button", openExport);
 bind("#import-button", () => $("#file-input").click());
 async function importContentResult(result){
   if(!result.document||!result.projectId)throw Error('资料结果不完整');
-  if(result.projectId!==state.projectId){let target=await readSavedProject(result.projectId);if(!target){target=createDemo();target.projectId=result.projectId;target.title=result.document.name;target.docs=[result.document];target.activeDoc=result.document.id;target.nodes=[];target.edges=[];target.page=1;target.canvasLayout='mindmap-lr-v1';}else if(!target.docs.some(d=>d.id===result.document.id)){target.docs.push(result.document);target.activeDoc=result.document.id;target.page=1;}target.activeDoc=result.document.id;target.page=1;await switchProject(target);}
+  if(result.projectId!==state.projectId){let target=await readSavedProject(result.projectId);if(!target){target=createDemo();target.projectId=result.projectId;target.title=result.document.name;target.docs=[result.document];if(result.provisional)target.provisionalReading=true;target.activeDoc=result.document.id;target.nodes=[];target.edges=[];target.page=1;target.canvasLayout='mindmap-lr-v1';}else if(!target.docs.some(d=>d.id===result.document.id)){target.docs.push(result.document);target.activeDoc=result.document.id;target.page=1;}target.activeDoc=result.document.id;target.page=1;await switchProject(target);}
   else{if(!state.docs.some(d=>d.id===result.document.id))state.docs.push(result.document);state.activeDoc=result.document.id;state.page=1;clearTimeout(saveTimer);await writeSaved(state);$('#modal').close();await renderReader();}
   save();toast('资料已导入，原项目与导图完整保留');
 }
@@ -3240,6 +3246,12 @@ function refreshWorkspaceSize() {
   resizeTimer = setTimeout(() => renderReader(), 250);
 }
 window.addEventListener("resize", refreshWorkspaceSize);
+$("#english-scroll").addEventListener("wheel",event=>{
+  if(event.isTrusted&&event.deltaY)keepReadingProject();
+},{passive:true});
+$("#english-scroll").addEventListener("touchmove",event=>{
+  if(event.isTrusted)keepReadingProject();
+},{passive:true});
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "hidden") writeSaved(state).catch(() => {});
 });
