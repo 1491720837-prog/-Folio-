@@ -46,7 +46,7 @@ export class CloudStore {
     const dir=this.dir(project.projectId);await mkdir(dir,{recursive:true,mode:0o700});
     const revision=randomUUID(),updatedAt=new Date().toISOString();
     await atomicJSON(join(dir,revision+'.json'),{revision,previous:expected,updatedAt,reason,project:packed});
-    const next={id:project.projectId,revision,hash,updatedAt,title:project.title,docs:project.docs.length,nodes:project.nodes.length,documentNames:project.docs.map(d=>d.name)};
+    const next={id:project.projectId,revision,hash,updatedAt,title:project.title,provisionalReading:project.provisionalReading===true,docs:project.docs.length,nodes:project.nodes.length,documentNames:project.docs.map(d=>d.name)};
     await atomicJSON(join(dir,'head.json'),next);return next;
   });}
   async history(id){const head=await this.head(id);if(!head)return [];const rows=[];let rev=head.revision;while(rev&&rows.length<100){const r=await readJSON(join(this.dir(id),rev+'.json'));rows.push({revision:r.revision,updatedAt:r.updatedAt,reason:r.reason});rev=r.previous;}return rows;}
