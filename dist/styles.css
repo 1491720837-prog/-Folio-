@@ -1842,3 +1842,14 @@ body.workspace-fullscreen .project-sidebar { display: none; }
 .project-materials button{background:transparent;border:0;border-radius:4px;text-align:left;color:inherit;padding:4px 6px;font:inherit;overflow-wrap:anywhere;cursor:pointer}
 .project-materials button:hover,.project-materials button[aria-current=true]{background:#eaf0e3}
 .project-materials button[data-resume-material]{font-size:11px;color:#5b7055;width:max-content;max-width:100%}
+
+.project-sidebar{width:280px;flex-basis:280px;overflow:hidden}
+.project-sidebar-top{display:flex;align-items:center;gap:6px;flex:none;padding:10px;border-bottom:1px solid var(--line)}
+.project-sidebar-top .project-search{margin:0;flex:1;min-width:0}
+.project-sidebar-scroll{flex:1;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;overscroll-behavior:contain}
+.project-sidebar-scroll #project-directory{overflow:visible}
+.project-sidebar-scroll .project-sidebar-footer{border-top:0}
+.project-materials button,.project-open,.dropin-reading-title{white-space:normal;overflow-wrap:anywhere}
+.project-sidebar-scroll #dropin-reading{max-height:none;overflow:visible}
+@media(max-width:1100px){.project-sidebar{width:248px;flex-basis:248px}}
+@media(max-width:850px){.project-sidebar{width:min(280px,85vw)}}

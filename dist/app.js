@@ -308,6 +308,7 @@ function renderDemo(side) {
 }
 function updateReaderPosition() {
   const d = currentDoc();
+  if(!d)return;
   const page = readerStacks.en?.position().page || state.page;
   if (state.page !== page) {
     state.page = page;
@@ -328,7 +329,18 @@ function updateReaderPosition() {
 }
 async function renderReader() {
   const d = currentDoc();
-  if (!d) return;
+  if (!d) {
+    ++renderEpoch;
+    readerStacks.en?.destroy();readerStacks.zh?.destroy();
+    readerStacks={en:null,zh:null};readerDocId=null;readerRestorePosition=null;
+    for(const id of ['#english-paper','#chinese-paper'])$(id).replaceChildren();
+    $("#document-name").textContent="暂无资料";
+    $("#page-total").textContent="/ 0";
+    $("#prev-page").disabled=true;$("#next-page").disabled=true;
+    $(".content-workspace").classList.add("single-source");
+    $(".translation-panel").classList.add("hidden");
+    return;
+  }
   const positions = readerDocId === d.id && readerStacks.en ? {
     en: readerStacks.en?.position(), zh: readerStacks.zh?.position(),
     enX: $("#english-scroll").scrollLeft / Math.max(1, $("#english-scroll").scrollWidth - $("#english-scroll").clientWidth),
@@ -1776,7 +1788,7 @@ function createProjectDialog() {
   $("#create-project").onclick=async()=>{
     const title=$("#new-project-title").value.trim();if(!title)return;
     const button=$("#create-project");button.disabled=true;
-    const next=createDemo();next.title=title;next.nodes=[];next.edges=[];next.canvasLayout="mindmap-lr-v1";next.view={x:25,y:25,scale:.76};
+    const next=createDemo();next.title=title;next.docs=[];next.activeDoc=null;next.nodes=[];next.edges=[];next.canvasLayout="mindmap-lr-v1";next.view={x:25,y:25,scale:.76};
     try{await switchProject(next);}catch(e){toast(e.message);button.disabled=false;}
   };
 }

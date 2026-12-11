@@ -11,7 +11,8 @@ export function mountProjectSidebar({current,list,open,openMaterial,resumeMateri
     const all=projects.some(p=>p.id===active.id)?projects.map(p=>p.id===active.id?active:p):[active,...projects];
     const matches=all.filter(p=>!p.provisionalReading).filter(p=>[p.title,...(p.documentNames||[])].join(' ').toLocaleLowerCase().includes(query));
     panel.querySelector('#project-total').textContent=all.filter(p=>!p.provisionalReading).length;
-    const scroll=entries.scrollTop;
+    const scroller=panel.querySelector('.project-sidebar-scroll')??entries;
+    const scroll=scroller.scrollTop;
     entries.innerHTML=matches.length?matches.map(p=>`<div class="project-entry${p.id===state.projectId?' active':''}"><button class="project-open" data-open-project="${esc(p.id)}" aria-label="${p.id===state.projectId?'当前项目':'打开项目'}" aria-current="${p.id===state.projectId}" ${switching?'disabled':''}><span class="project-folder">${icon('book')}</span><span><strong>${esc(p.title||'未命名项目')}</strong><small>${p.docs} 份资料 · ${p.nodes} 个节点${p.id===state.projectId?' · 当前':''}</small></span></button><button class="icon-button project-backup" data-backup-project="${esc(p.id)}" title="下载完整备份" aria-label="下载完整备份">${icon('download')}</button></div>`).join(''):'<p class="project-directory-message">没有找到匹配的项目，试试项目名或资料名。</p>';
     for(const row of entries.querySelectorAll('.project-entry')){
       const project=row.querySelector('[data-open-project]');
@@ -37,7 +38,7 @@ export function mountProjectSidebar({current,list,open,openMaterial,resumeMateri
       }
       row.after(materials);
     }
-    entries.scrollTop=scroll;
+    scroller.scrollTop=scroll;
   }
   async function refresh() {
     if(!isOpen)return;
