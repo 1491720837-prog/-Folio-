@@ -3258,6 +3258,23 @@ document.addEventListener("visibilitychange", () => {
 projectSidebar=mountProjectSidebar({
   current:()=>state,list:listSavedProjects,esc,icon,onResize:refreshWorkspaceSize,onError:toast,
   open:async id=>{const saved=await readSavedProject(id);if(!saved)throw new Error("未找到项目，请刷新列表或使用备份恢复");await switchProject(saved);},
+  openMaterial:async id=>{
+    if(!state.docs.some(doc=>doc.id===id))throw Error('项目资料不存在。');
+    if(state.activeDoc===id)return;
+    state.activeDoc=id;state.page=1;
+    await renderReader();boardChat?.render();save();
+  },
+  resumeMaterial:['localhost','127.0.0.1'].includes(location.hostname)?async id=>{
+    const doc=state.docs.find(item=>item.id===id);
+    const taskId=Number(doc?.provenance?.dropinTask??id.match(/^dropin-learning-(\d+)$/u)?.[1]);
+    if(!taskId)throw Error('这份资料没有对应的 DropIn 学习项。');
+    await new Promise((resolve,reject)=>{
+      const request={taskId,handled:false,resolve,reject};
+      window.dispatchEvent(new CustomEvent('folio-dropin-resume-material',{detail:request}));
+      if(!request.handled)reject(Error('DropIn 阅读清单尚未就绪。'));
+    });
+    toast('已放回 DropIn 待读，项目中的资料已保留。');
+  }:undefined,
   backup:async id=>{
     if(id===state.projectId){inlineEditor.finish();clearTimeout(saveTimer);await writeSaved(state);}
     const saved=await readSavedProject(id);if(!saved)throw new Error("未找到项目，请刷新列表");

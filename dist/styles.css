@@ -1836,3 +1836,9 @@ body.workspace-fullscreen .project-sidebar { display: none; }
 .highlight-layer { mix-blend-mode: multiply; opacity: .55; }
 .highlight-rect { background: #f0e49765; mix-blend-mode: normal; }
 .highlight-rect.focused { background: #ead47e80; outline: 1px solid #bd9a4770; }
+
+.project-materials{list-style:none;margin:0 0 6px 14px;padding:0 0 0 6px;border-left:1px solid var(--line)}
+.project-materials li{display:grid;gap:2px;margin:2px 0}
+.project-materials button{background:transparent;border:0;border-radius:4px;text-align:left;color:inherit;padding:4px 6px;font:inherit;overflow-wrap:anywhere;cursor:pointer}
+.project-materials button:hover,.project-materials button[aria-current=true]{background:#eaf0e3}
+.project-materials button[data-resume-material]{font-size:11px;color:#5b7055;width:max-content;max-width:100%}

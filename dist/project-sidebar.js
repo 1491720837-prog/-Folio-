@@ -1,8 +1,9 @@
 // Project navigation uses the same saved-project APIs as import and backup.
-export function mountProjectSidebar({current,list,open,backup,create,importProject,esc,icon,onResize,onError}) {
+export function mountProjectSidebar({current,list,open,openMaterial,resumeMaterial,backup,create,importProject,esc,icon,onResize,onError}) {
   const panel=document.querySelector('#project-sidebar'),toggle=document.querySelector('#projects-button');
   const search=panel.querySelector('input'),entries=panel.querySelector('#project-directory');
   let projects=[],request=0,switching=false,isOpen=true;
+  const collapsed=new Set();
   try { isOpen=localStorage.getItem('folio-project-sidebar')!=='closed'; } catch {}
   function render() {
     const state=current(),query=search.value.trim().toLocaleLowerCase();
@@ -12,6 +13,30 @@ export function mountProjectSidebar({current,list,open,backup,create,importProje
     panel.querySelector('#project-total').textContent=all.filter(p=>!p.provisionalReading).length;
     const scroll=entries.scrollTop;
     entries.innerHTML=matches.length?matches.map(p=>`<div class="project-entry${p.id===state.projectId?' active':''}"><button class="project-open" data-open-project="${esc(p.id)}" aria-label="${p.id===state.projectId?'当前项目':'打开项目'}" aria-current="${p.id===state.projectId}" ${switching?'disabled':''}><span class="project-folder">${icon('book')}</span><span><strong>${esc(p.title||'未命名项目')}</strong><small>${p.docs} 份资料 · ${p.nodes} 个节点${p.id===state.projectId?' · 当前':''}</small></span></button><button class="icon-button project-backup" data-backup-project="${esc(p.id)}" title="下载完整备份" aria-label="下载完整备份">${icon('download')}</button></div>`).join(''):'<p class="project-directory-message">没有找到匹配的项目，试试项目名或资料名。</p>';
+    for(const row of entries.querySelectorAll('.project-entry')){
+      const project=row.querySelector('[data-open-project]');
+      const isActive=project.dataset.openProject===state.projectId;
+      project.setAttribute('aria-expanded',String(isActive&&!collapsed.has(state.projectId)));
+      if(!isActive||collapsed.has(state.projectId))continue;
+      const materials=document.createElement('ul');
+      materials.className='project-materials';
+      for(const doc of state.docs){
+        const item=document.createElement('li');
+        const openButton=document.createElement('button');
+        openButton.dataset.material=doc.id;
+        openButton.textContent=doc.name;
+        if(doc.id===state.activeDoc)openButton.setAttribute('aria-current','true');
+        item.append(openButton);
+        if(resumeMaterial&&(doc.provenance?.dropinTask||doc.id.startsWith('dropin-learning-'))){
+          const resumeButton=document.createElement('button');
+          resumeButton.dataset.resumeMaterial=doc.id;
+          resumeButton.textContent='下次接着读';
+          item.append(resumeButton);
+        }
+        materials.append(item);
+      }
+      row.after(materials);
+    }
     entries.scrollTop=scroll;
   }
   async function refresh() {
@@ -35,10 +60,23 @@ export function mountProjectSidebar({current,list,open,backup,create,importProje
   search.oninput=render;
   search.onkeydown=e=>{if(e.key==='Escape'&&search.value){e.stopPropagation();search.value='';render();}};
   entries.onclick=async e=>{
-    const button=e.target.closest('[data-open-project],[data-backup-project]');if(!button||switching)return;
+    const button=e.target.closest('[data-open-project],[data-backup-project],[data-material],[data-resume-material]');if(!button||switching)return;
+    if(button.dataset.material||button.dataset.resumeMaterial){
+      switching=true;
+      try{
+        if(button.dataset.material)await openMaterial(button.dataset.material);
+        else await resumeMaterial(button.dataset.resumeMaterial);
+      }catch(error){onError(error.message);}finally{switching=false;render();}
+      return;
+    }
     const id=button.dataset.openProject||button.dataset.backupProject;
     if(button.hasAttribute('data-backup-project')) {try{await backup(id);}catch(error){onError(error.message);}return;}
-    if(id===current().projectId)return;
+    if(id===current().projectId){
+      if(collapsed.has(id))collapsed.delete(id);else collapsed.add(id);
+      render();
+      return;
+    }
+    collapsed.delete(id);
     switching=true;render();
     try {await open(id);}catch(error){onError(error.message);}finally{switching=false;render();void refresh();}
   };
