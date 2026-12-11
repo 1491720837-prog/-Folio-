@@ -1741,7 +1741,7 @@ dialog::backdrop {
 .project-entry > div { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
 
 /* A content desk (paired documents), a canvas, and a project-owned conversation. */
-.content-workspace{width:46%;min-width:260px;flex-shrink:0;display:flex;flex-direction:column;overflow:hidden;background:#f5f6f2}
+.content-workspace{width:50%;min-width:260px;flex-shrink:0;display:flex;flex-direction:column;overflow:hidden;background:#f5f6f2}
 .content-header{height:36px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid var(--line);font-size:11px;color:#6b7c64;gap:12px}
 .content-header span{font-size:10px;white-space:nowrap}
 .content-panes{display:flex;flex:1;min-height:0;min-width:0;overflow:hidden}
